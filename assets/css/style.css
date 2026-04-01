@@ -1,0 +1,720 @@
+/* --- Base --- */
+:root {
+    --gold: #d4af37;
+    --dark: #1a1a1a;
+    --light-grey: #f4f4f4;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--dark);
+    color: var(--white);
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Classe pour centrer Login et Register --- */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Conteneur Formulaire */
+.auth-container, .register-container {
+    background: #252525;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border-top: 4px solid var(--gold);
+}
+
+h1 {
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+    background: #1a1a1a;
+    color: white;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--gold);
+    border: none;
+    color: var(--dark);
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #b8962d;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.error-msg {
+    color: #ff4d4d;
+    background: rgba(255, 77, 77, 0.1);
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+.password-field input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    cursor: pointer;
+    color: var(--gold);
+    transition: 0.3s;
+}
+
+.toggle-password:hover {
+    color: var(--white);
+}
+
+/* --- Header Doré FLUIDE --- */
+.main-header {
+    background-color: var(--gold);
+    padding: 10px 0;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* Espace entre Logo et Menu */
+    align-items: center;
+    padding: 0 20px;
+    flex-wrap: nowrap; /* Empêche le retour à la ligne */
+}
+
+.logo {
+    flex-shrink: 0; /* Le logo ne s'écrase pas trop */
+    margin-right: 20px;
+}
+
+.logo img {
+    height: 50px;
+    transition: height 0.3s ease; /* Animation fluide si ça change */
+}
+
+nav {
+    flex-shrink: 1; /* Le menu peut rétrécir */
+    min-width: 0; /* Permet au flex de rétrécir en dessous du contenu min */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px; /* Espace standard */
+    margin: 0;
+    padding: 0;
+    flex-wrap: nowrap; /* Force tout sur une ligne */
+    align-items: center;
+}
+
+nav ul li {
+    white-space: nowrap; /* Empêche le texte "Mon Compte" de se couper en deux */
+}
+
+nav ul li a {
+    color: var(--dark) !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: font-size 0.3s ease; /* Transition fluide */
+}
+
+/* Styles spécifiques ajoutés dans le PHP pour Admin et Logout */
+.admin-link {
+    color: var(--gold) !important; /* Force la couleur or même sur fond or (via bordure) */
+    background: var(--dark);
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--dark);
+}
+
+.logout-link {
+    color: #b71c1c !important; /* Rouge foncé pour être lisible sur du doré */
+}
+
+
+/* --- RESPONSIVITÉ FLUIDE (Sans Menu Hamburger) --- */
+
+/* Pour les tablettes et petits écrans (en dessous de 900px) */
+@media (max-width: 900px) {
+    .header-container {
+        padding: 0 10px; /* On réduit les marges extérieures */
+    }
+    nav ul {
+        gap: 10px; /* On réduit l'espace entre les liens */
+    }
+    nav ul li a {
+        font-size: 0.8rem; /* On réduit un peu la police */
+    }
+    .logo img {
+        height: 40px; /* Le logo réduit un peu */
+    }
+}
+
+/* Pour les mobiles (en dessous de 600px) */
+@media (max-width: 600px) {
+    nav ul {
+        gap: 5px; /* Espace minimal */
+    }
+    nav ul li a {
+        font-size: 0.65rem; /* Police très petite pour tout faire tenir */
+        padding: 2px;
+    }
+    .logo img {
+        height: 30px; /* Logo petit */
+        margin-right: 5px;
+    }
+    
+    /* On cache l'icône panier pour gagner de la place, on garde juste le mot ? 
+       Ou inversement. Ici on réduit juste la taille. */
+}
+
+
+/* --- Reste du site (Grilles, Cartes, etc.) --- */
+.home-content {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.article-card {
+    background: #252525;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid #333;
+}
+
+.article-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.article-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.article-card h3 {
+    margin: 10px 0;
+    color: var(--white);
+}
+
+.price {
+    color: var(--gold);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.btn-detail {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 20px;
+    background: var(--gold);
+    color: var(--dark);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* --- Page Détail Produit --- */
+.detail-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    display: flex;
+    gap: 50px;
+    padding: 20px;
+    background: #252525;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+
+.detail-image {
+    flex: 1;
+}
+
+.detail-image img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--gold);
+    max-height: 500px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.detail-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.detail-info h1 {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.author {
+    color: #aaa;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.price-tag {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.description {
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--gold);
+}
+
+.description h3 {
+    margin-top: 0;
+    color: var(--gold);
+    font-size: 1rem;
+}
+
+.stock-info {
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.in-stock { color: #4CAF50; }
+.out-stock { color: #ff4d4d; }
+
+.add-cart-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: auto;
+}
+
+.add-cart-form input {
+    width: 70px;
+    margin-bottom: 0;
+}
+
+.btn-add {
+    flex: 1;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 1.1rem;
+}
+
+.btn-add:hover {
+    background: #b8962d;
+}
+
+.success-msg {
+    color: #4CAF50;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* --- Page Panier --- */
+.cart-page {
+    padding: 40px 20px;
+    background-color: var(--dark);
+    min-height: 80vh;
+}
+
+.cart-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #252525;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.cart-container h1 {
+    color: var(--gold);
+    border-bottom: 2px solid #333;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.cart-table th {
+    text-align: left;
+    padding: 15px;
+    background: #1a1a1a;
+    color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+}
+
+.cart-table td {
+    padding: 15px;
+    border-bottom: 1px solid #333;
+    vertical-align: middle;
+}
+
+.item-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.item-info img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #444;
+}
+
+.qty-form {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.qty-form input {
+    width: 60px;
+    margin-bottom: 0;
+    padding: 5px;
+    text-align: center;
+}
+
+.btn-refresh {
+    background: #333;
+    color: var(--white);
+    border: none;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-refresh:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.btn-delete {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background: #d63030;
+}
+
+.price-col {
+    font-weight: bold;
+    color: var(--gold);
+}
+
+.cart-summary {
+    text-align: right;
+    margin-top: 20px;
+    border-top: 2px solid #333;
+    padding-top: 20px;
+}
+
+.gold-text {
+    color: var(--gold);
+    font-size: 2rem;
+}
+
+.btn-checkout {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.btn-checkout:hover {
+    background: #b8962d;
+    transform: translateX(5px);
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 50px;
+    color: #aaa;
+    font-size: 1.2rem;
+}
+
+/* --- Page Confirmation --- */
+.order-summary {
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.order-summary p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+.btn-confirm {
+    background-color: #4CAF50;
+    color: white;
+    font-size: 1.2rem;
+    margin-top: 20px;
+}
+
+.btn-confirm:hover {
+    background-color: #45a049;
+}
+
+/* --- Page Compte --- */
+.account-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.profile-header {
+    display: flex;
+    justify-content: center;
+}
+
+.profile-card {
+    background: #252525;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    border-top: 4px solid var(--gold);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold);
+    margin-bottom: 15px;
+}
+
+.profile-pic-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 3rem;
+    color: var(--gold);
+    border: 3px solid var(--gold);
+}
+
+.role-badge {
+    background: #333;
+    color: #aaa;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.balance-box {
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border: 1px solid #333;
+}
+
+.balance-box h2 {
+    color: var(--gold);
+    font-size: 2.5rem;
+    margin: 5px 0 15px 0;
+}
+
+.add-money-form {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.add-money-form input {
+    width: 120px;
+    margin-bottom: 0;
+    padding: 8px;
+}
+
+.add-money-form button {
+    width: auto;
+    background: var(--gold);
+    padding: 8px 15px;
+}
+
+.edit-section {
+    text-align: left;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+.edit-section input[type="file"] {
+    background: none;
+    border: none;
+    padding-left: 0;
+}
+
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #252525;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.invoice-table th, .invoice-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+
+.invoice-table th {
+    background: #1a1a1a;
+    color: var(--gold);
+}
+
+.btn-edit {
+    display: inline-block;
+    background: #333;
+    color: white !important;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-left: 5px;
+    transition: 0.3s;
+    border: 1px solid #444;
+}
+
+.btn-edit:hover {
+    background: var(--gold);
+    color: var(--dark) !important;
+    border-color: var(--gold);
+}
+
+.success-banner {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    padding: 15px;
+    text-align: center;
+    border-radius: 4px;
+    border: 1px solid #4CAF50;
+}
+
+.error-banner {
+    background: rgba(255, 77, 77, 0.2);
+    color: #ff4d4d;
+    padding: 15px;
+    text-align: center;
+    border-radius: 4px;
+    border: 1px solid #ff4d4d;
+}
+
+/* Responsivité de la page détail et grille sur mobile */
+@media (max-width: 768px) {
+    .detail-container {
+        flex-direction: column;
+    }
+}
